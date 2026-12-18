@@ -2,31 +2,31 @@
  "builds": {
   "x3": {
    "app": {
-    "sha256": "ed334dfa33a5bd7184e63e056a4bdf4eef4fba10cc18b75f9954fdba442be535",
-    "size": 6145520
+    "sha256": "ad2a308d43b0159957d8e227446ce84e9a6b0f8500d67733033c1f47fdc2ee49",
+    "size": 6151312
    },
    "factory": {
-    "file": "firmware/x3/0.9.0-c5f04f4/cb-pocket-x3-0.9.0-c5f04f4.factory.bin",
-    "sha256": "ff7f739cc2cc181336b8aa3ec05baecf96f46785d43c8ac25f492f3652b04183",
-    "size": 6211056
+    "file": "firmware/x3/0.9.1-642ec93/cb-pocket-x3-0.9.1-642ec93.factory.bin",
+    "sha256": "1321cfebdc9572e3774c1103a413bb04d190fd9f9c5acc1f9936b8b48487f6ef",
+    "size": 6216848
    },
    "partitionTable": "047979a49785c2705c45b70a37c22108bdd8b549634ecf2c9ad7e1c9e57ec54b",
    "reports": {
-    "built": "Dec  6 2026 14:51:47",
-    "project": "xteink-x3",
-    "version": "2.0.0-12-gf4892a2f-dirty"
+    "built": "Dec 18 2026 14:05:55",
+    "project": "x3",
+    "version": "1"
    },
-   "version": "0.9.0-c5f04f4"
+   "version": "0.9.1-642ec93"
   },
   "x4pro": {
    "app": {
-    "sha256": "e153b13a6701b69785e8fc520c213b8db2f1b9af03fa9584b43276a4c15c5213",
-    "size": 5561152
+    "sha256": "f92d392c7a6190abe223317703312d145535931f85a1df78e269e12e778c04dc",
+    "size": 5561136
    },
    "factory": {
-    "file": "firmware/x4pro/0.9.0-b8cfc18/cb-pocket-x4pro-0.9.0-b8cfc18.factory.bin",
-    "sha256": "d6912506d27dc51f3cc293d132967582be831bbca3987ffc30fe46628461379e",
-    "size": 5626688
+    "file": "firmware/x4pro/0.9.1-f22339d/cb-pocket-x4pro-0.9.1-f22339d.factory.bin",
+    "sha256": "b1e689bebdf3264cee7fc47ec0a1d77ad5fd9b94b64d05c4626dc519b65dc652",
+    "size": 5626672
    },
    "partitionTable": "047979a49785c2705c45b70a37c22108bdd8b549634ecf2c9ad7e1c9e57ec54b",
    "reports": {
@@ -34,7 +34,7 @@
     "project": "arduino-lib-builder",
     "version": "ee57070"
    },
-   "version": "0.9.0-b8cfc18"
+   "version": "0.9.1-f22339d"
   }
  }
 }
