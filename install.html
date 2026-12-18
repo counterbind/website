@@ -105,7 +105,7 @@ network_mode: host</code></pre>
     </div>
 
     <h3 class="sub" id="port">Port and certificate</h3>
-    <p>The page is at <code>https://&lt;the computer&gt;:8200</code>, with a certificate Counterbind makes for itself; the browser asks once to accept it. To use another port, change <code>COUNTERBIND_PORT</code> in <code>compose.yaml</code>. When another program already holds port 8200, Counterbind uses its second port, 8201 (<code>COUNTERBIND_PORT_SECOND</code>), and says so in its log. Other names or addresses people use for the server go in <code>COUNTERBIND_TLS_NAMES</code>, so the certificate covers them.</p>
+    <p>The page is at <code>https://&lt;the computer&gt;:8200</code>, with a certificate Counterbind makes for itself; the browser asks once to accept it. To use another port, change <code>COUNTERBIND_PORT</code> in <code>compose.yaml</code>. Every setting in that file is listed in the <a href="faq.html#settings">FAQ</a>. When another program already holds port 8200, Counterbind uses its second port, 8201 (<code>COUNTERBIND_PORT_SECOND</code>), and says so in its log. Other names or addresses people use for the server go in <code>COUNTERBIND_TLS_NAMES</code>, so the certificate covers them.</p>
 
     <h3 class="sub" id="install-sh">install.sh and Windows</h3>
     <p>From an offline bundle (the saved images, the plugin files and <code>install.sh</code>) or a copy of the source, on Linux or inside WSL 2:</p>
