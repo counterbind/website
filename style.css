@@ -154,5 +154,4 @@ ul.plain-list li { margin: .35em 0; line-height: 1.4; font-size: .95em; }
 img.dk { display: none; }
 :root[data-theme="dark"] img.lt { display: none; } :root[data-theme="dark"] img.dk { display: inline; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.lt { display: none; } :root:not([data-theme="light"]) img.dk { display: inline; } }
-.renamed { margin-top: 0.9rem; font-size: 0.9rem; opacity: 0.8; max-width: 34rem; }
 @media (min-width: 761px) { .bar { gap: 1rem; } .bar nav { gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.06em; } }
