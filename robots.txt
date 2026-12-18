@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://counterbind.com/sitemap.xml

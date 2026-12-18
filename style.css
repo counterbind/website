@@ -1,0 +1,158 @@
+/* counterbind.com. One stylesheet, no outside fonts or scripts: the site asks nothing of any other server.
+   Layout idea: a field logbook. A dark masthead that reads like a radio's packet log, then plain ruled sections. */
+:root {
+  --paper: #f3f5f6;
+  --sheet: #ffffff;
+  --ink: #131b24;
+  --soft: #55626f;
+  --rule: #cfd6dc;
+  --signal: #1766c2;      /* the shield's blue, darkened for text on paper */
+  --beacon: #c9530f;      /* alerts and the one loud thing on a screen */
+  --night: #0f1820;
+  --night-ink: #dfe7ee;
+  --night-soft: #8fa1b2;
+  --display: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #0f1820; --sheet: #16212c; --ink: #e3eaf0; --soft: #94a4b3; --rule: #2a3946; --signal: #62adff; --beacon: #ff8d4d; --night: #0a1117; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #0f1820; --sheet: #16212c; --ink: #e3eaf0; --soft: #94a4b3; --rule: #2a3946; --signal: #62adff; --beacon: #ff8d4d; --night: #0a1117; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--signal); text-underline-offset: 0.15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--beacon); outline-offset: 2px; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--display); font-size: 0.9em; }
+
+/* masthead */
+.mast { background: var(--night); color: var(--night-ink); }
+/* the menu bar stays at the top while the page scrolls */
+header.mast { position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 0 #22313f; }
+html { scroll-padding-top: 4.5rem; }
+.bar { display: flex; align-items: center; gap: 1.25rem; padding: 0.9rem 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--night-ink); text-decoration: none; margin-right: auto; }
+.brand img { width: 2rem; height: 2rem; }
+.bar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; font-family: var(--display); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.bar nav a { color: var(--night-soft); text-decoration: none; } .bar nav a:hover { color: var(--night-ink); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 0 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.05; color: #fff; }
+.hero h1 em { font-style: normal; color: #6cb6ff; }
+.hero p { color: var(--night-ink); margin-top: 1.1rem; font-size: 1.08rem; }
+.status { display: inline-block; font-family: var(--display); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: #ffb27d; border: 1px solid #7a4a2a; border-radius: 3px; padding: 0.15rem 0.55rem; margin-bottom: 1rem; }
+.status.below { margin: 1.4rem 0 0; }
+.cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.btn { font-family: var(--display); font-size: 0.9rem; text-decoration: none; padding: 0.6rem 1rem; border-radius: 4px; border: 1px solid #3a5066; color: var(--night-ink); }
+.btn.go { background: #1f78d6; border-color: #1f78d6; color: #fff; }
+/* the packet log: the most characteristic thing a mesh client shows */
+.log { background: #0a1117; border: 1px solid #22313f; border-radius: 6px; padding: 0.9rem 1rem; font-family: var(--display); font-size: 0.8rem; line-height: 1.75; color: #9fb3c6; overflow-x: auto; white-space: nowrap; }
+.log .t { color: #5f7386; } .log .rx { color: #62d28f; } .log .tx { color: #6cb6ff; } .log .al { color: #ff9a5c; } .log b { color: #e6eef5; font-weight: 600; }
+.log .cur::after { content: "▍"; color: #6cb6ff; animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .log .cur::after { animation: none; } }
+
+/* sections */
+section { padding: 3.2rem 0; border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--display); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--beacon); margin-bottom: 0.5rem; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; margin-bottom: 0.9rem; }
+.lede { color: var(--soft); font-size: 1.05rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.6rem 2.2rem; margin-top: 1.8rem; }
+.cols h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.cols p { color: var(--soft); font-size: 0.97rem; }
+.shot { margin-top: 2rem; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--sheet); }
+.shot figcaption { font-family: var(--display); font-size: 0.78rem; color: var(--soft); padding: 0.5rem 0.8rem; border-top: 1px solid var(--rule); }
+figure { margin: 0; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.4rem; }
+
+/* tables */
+.scroll { overflow-x: auto; margin-top: 1.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--display); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); background: var(--paper); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+.yes { color: #1c8a4b; font-weight: 600; } .rx-only { color: var(--beacon); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yes { color: #62d28f; } }
+:root[data-theme="dark"] .yes { color: #62d28f; }
+
+pre { background: var(--night); color: #d6e2ec; border-radius: 6px; padding: 1rem 1.1rem; overflow-x: auto; font: 0.86rem/1.6 var(--display); margin: 1.2rem 0 0; }
+pre .c { color: #7d93a8; }
+pre code { font-size: inherit; }
+p code, li code, td code { overflow-wrap: anywhere; }
+.steps { margin: 1rem 0 0; padding-left: 1.4rem; } .steps li { margin: 0.5rem 0; } .steps li pre { margin-top: 0.6rem; }
+.note { border-left: 3px solid var(--beacon); padding: 0.2rem 0 0.2rem 0.9rem; color: var(--soft); margin-top: 1.4rem; font-size: 0.96rem; }
+.plain { margin-top: 1.4rem; display: grid; gap: 0.9rem; }
+.plain p { color: var(--ink); }
+details { border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); margin-top: 1rem; }
+summary { cursor: pointer; padding: 0.7rem 0.9rem; font-family: var(--display); font-size: 0.9rem; }
+details .scroll { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; max-height: 28rem; }
+
+footer { padding: 2.2rem 0 3rem; color: var(--soft); font-size: 0.9rem; }
+footer p { margin-top: 0.6rem; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 1.5rem; } body { font-size: 16px; } }
+
+/* experimental marks, the complementary projects, sub-pages */
+.exp { display: inline-block; font-family: var(--display); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--beacon); border: 1px solid currentColor; border-radius: 3px; padding: 0 0.4rem; vertical-align: 0.15em; white-space: nowrap; }
+h3.sub { font-size: 1rem; margin-top: 2.2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+.cardlink { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); text-decoration: none; }
+.cardlink:hover { border-color: var(--signal); } .cardlink img { flex: none; } .cardlink strong { font-family: var(--display); }
+.back { font-family: var(--display); font-size: 0.85rem; color: var(--night-soft); text-decoration: none; }
+.hero.single { grid-template-columns: minmax(0, 1fr); }
+/* a product's mark sits to the left of its name, as the Counterbind mark does in the masthead */
+h1.named { display: flex; align-items: center; gap: 0.3em; } h1.named img { width: 1.2em; height: 1.2em; flex: none; }
+td.no { color: var(--soft); }
+
+/* the light/dark switch, put in the masthead by theme.js */
+.mode { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--night-ink); background: transparent; border: 1px solid #3a5066; border-radius: 4px; padding: 0.3rem 0.65rem; cursor: pointer; }
+.mode:hover { border-color: var(--night-ink); } .mode:focus-visible { outline: 3px solid var(--beacon); outline-offset: 2px; }
+
+/* each screenshot comes in the app's light and dark colors; the page shows the one matching its own */
+.shot img.dark { display: none; }
+:root[data-theme="dark"] .shot img.light { display: none; } :root[data-theme="dark"] .shot img.dark { display: block; }
+
+h1.pagetitle { font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; margin-bottom: 0.9rem; }
+.small { font-size: 0.9rem; color: var(--soft); }
+
+/* the FAQ: one question per <details>, the answer below it */
+.faq details { margin-top: 0.7rem; }
+.faq details p { padding: 0 0.9rem 0.85rem; color: var(--soft); }
+.faq summary { font-size: 0.95rem; }
+/* phones: the pinned menu is one row that scrolls sideways */
+@media (max-width: 760px) { .bar { flex-wrap: nowrap; gap: 0.8rem; padding: 0.6rem 0; }  .brand { font-size: 1.05rem; flex: none; } .bar nav { flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .bar nav a { flex: none; } html { scroll-padding-top: 3.5rem; } }
+
+/* the features page: a list of the categories, and the plugin that provides each feature */
+.toc { columns: 15rem; column-gap: 2.2rem; margin: 1rem 0 0; padding-left: 1.4rem; }
+.toc li { margin: 0.25rem 0; break-inside: avoid; }
+.cols p.plugin { margin-top: 0.4rem; font-family: var(--display); font-size: 0.78rem; color: var(--beacon); }
+
+/* features page: the asterisk after "trusted projects", and the one-line lists of the projects Counterbind is built from */
+h2 a.fn { text-decoration: none; font-size: .6em; vertical-align: super; margin-left: .1em; }
+ul.plain-list { list-style: none; padding: 0; margin: .3em 0 0; }
+ul.plain-list li { margin: .35em 0; line-height: 1.4; font-size: .95em; }
+#built-from .wrap > h3 { margin-top: 1.8rem; }
+
+/* the FAQ's contents list and search box; the box is shown by the page's script, so without JavaScript every question simply shows */
+.faq-contents { padding-bottom: 2rem; }
+.faq-search { margin-top: 1.6rem; max-width: 34rem; }
+.faq-search label { display: block; font-family: var(--display); font-size: 0.85rem; color: var(--soft); margin-bottom: 0.35rem; }
+.faq-search input { width: 100%; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.75rem; }
+.faq-search input:focus-visible { outline: 3px solid var(--beacon); outline-offset: 2px; }
+.faq-none { margin-top: 0.8rem; color: var(--soft); }
+.faq-search[hidden], .faq-none[hidden], section.faq[hidden], .faq details[hidden] { display: none; }
+.faq details ol, .faq details ul { margin: 0 0 0.85rem; padding: 0 0.9rem 0 2.3rem; color: var(--soft); }
+.faq details code { overflow-wrap: anywhere; }
+
+/* The name in two colours, and logos that follow light or dark. */
+.brand b { color: #4aa8ff; font-weight: inherit; }
+img.dk { display: none; }
+:root[data-theme="dark"] img.lt { display: none; } :root[data-theme="dark"] img.dk { display: inline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.lt { display: none; } :root:not([data-theme="light"]) img.dk { display: inline; } }
+.renamed { margin-top: 0.9rem; font-size: 0.9rem; opacity: 0.8; max-width: 34rem; }
+@media (min-width: 761px) { .bar { gap: 1rem; } .bar nav { gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.06em; } }
