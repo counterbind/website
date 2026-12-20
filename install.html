@@ -37,6 +37,8 @@
         <a href="loom.html">Loom</a>
         <a href="pocket.html">Pocket</a>
         <a href="radiohead.html">Radiohead</a>
+        <a href="splice.html">Splice</a>
+        <a href="rfbind.html">rfbind</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="faq.html">FAQ</a>
         <a href="licenses.html">Licenses</a>
@@ -215,7 +217,7 @@ docker compose up -d</code></pre>
     <div class="kicker">Several sticks at once</div>
     <h2>USB LoRa sticks with CB Splice</h2>
     <p class="lede">Some USB LoRa sticks, such as the MeshStick, have no firmware of their own: a program on the computer drives the radio chip over USB. CB Splice is a companion container that runs that program for each stick, one role per stick and several sticks at once, each bound to its stick by serial number.</p>
-    <p>It is named after the splice, the join that makes two ropes one: it joins USB sticks to Counterbind.</p>
+    <p>It is named after the splice, the join that makes two ropes one: it joins USB sticks to Counterbind. More on the <a href="splice.html">CB Splice page</a>.</p>
     <div class="scroll">
       <table>
         <thead><tr><th>Role</th><th>Program in CB Splice</th><th>Becomes in Counterbind</th></tr></thead>
@@ -320,6 +322,7 @@ docker compose up -d</code></pre>
     <h3 class="sub" id="sdr">Listening only</h3>
     <p>Receive-only radios: LoRa by SDR (every Meshtastic packet in range), Wireless sensors (weather stations and other sensors, through rtl_433), Weather radio alerts (NOAA and Weatheradio Canada SAME alerts) and Aircraft and ships (ADS-B and AIS). The decoder can run on any computer and send its output to Counterbind. For Counterbind Super to run rtl_433, or rtl_fm and multimon-ng, itself with a receiver plugged into the server, add <code>compose.sdr.yaml</code>, which lets the container open USB devices (every USB device of the computer, not only receivers):</p>
 <pre><code>docker compose -f compose.yaml -f compose.sdr.yaml up -d</code></pre>
+    <p style="margin-top:1rem"><a href="rfbind.html">rfbind</a>, a companion container for receivers and other USB radios on another machine, is in development and not released; Counterbind cannot use it yet.</p>
     <p style="margin-top:1rem">Keep the computer's TV driver off the receiver: put the line <code>blacklist dvb_usb_rtl28xxu</code> in a file in <code>/etc/modprobe.d</code>, and run <code>sudo modprobe -r dvb_usb_rtl28xxu</code> once.</p>
 
     <h3 class="sub" id="sms">Text messages through a cellular modem</h3>

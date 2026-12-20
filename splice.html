@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB Splice: USB LoRa sticks as Counterbind radios</title>
+<meta name="description" content="CB Splice is a companion container that runs USB LoRa sticks such as the MeshStick as Meshtastic, MeshCore or Reticulum radios for Counterbind, several sticks at once. Version 0.1.">
+<link rel="canonical" href="https://counterbind.com/splice.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Counterbind">
+<meta property="og:title" content="CB Splice: USB LoRa sticks as Counterbind radios">
+<meta property="og:description" content="A companion container that runs USB LoRa sticks such as the MeshStick as Meshtastic, MeshCore or Reticulum radios for Counterbind, several sticks at once.">
+<meta property="og:url" content="https://counterbind.com/splice.html">
+<meta property="og:image" content="https://counterbind.com/img/og-counterbind.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CB Splice: USB LoRa sticks as Counterbind radios">
+<meta name="twitter:description" content="A companion container that runs USB LoRa sticks such as the MeshStick as Meshtastic, MeshCore or Reticulum radios for Counterbind, several sticks at once.">
+<meta name="twitter:image" content="https://counterbind.com/img/og-counterbind.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CB Splice", "softwareVersion": "0.1", "applicationCategory": "CommunicationApplication", "operatingSystem": "Linux (Docker)", "description": "A companion container that runs USB LoRa sticks as Meshtastic, MeshCore or Reticulum radios for Counterbind.", "url": "https://counterbind.com/splice.html", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "codeRepository": "https://github.com/counterbind/cb-splice", "isPartOf": {"@type": "WebSite", "name": "Counterbind", "url": "https://counterbind.com/"}}</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./"><img src="img/logo-small.svg" alt=""><span>Counter<b>bind</b></span></a>
+      <nav aria-label="Pages">
+        <a href="./">Counterbind</a>
+        <a href="features.html">Features</a>
+        <a href="install.html">Get started</a>
+        <a href="loom.html">Loom</a>
+        <a href="pocket.html">Pocket</a>
+        <a href="radiohead.html">Radiohead</a>
+        <a href="splice.html">Splice</a>
+        <a href="rfbind.html">rfbind</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="licenses.html">Licenses</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="mast hero-band">
+  <div class="wrap">
+    <div class="hero single" id="top">
+      <div>
+        <span class="status">Version 0.1</span>
+        <h1 class="named"><img class="lt" src="img/splice-logo.svg" alt="" width="144" height="144"><img class="dk" src="img/splice-logo-dark.svg" alt="" width="144" height="144"><span>Counterbind <em>Splice</em></span></h1>
+        <p>A companion container that runs USB LoRa sticks, such as the MeshStick, beside Counterbind. Each stick becomes a Meshtastic, MeshCore or Reticulum radio, and several sticks work at once.</p>
+        <p>It is named after the splice, the join that makes two ropes one: it joins USB sticks to Counterbind.</p>
+        <div class="cta">
+          <a class="btn go" href="install.html#splice-steps">Set it up</a>
+          <a class="btn" href="https://github.com/counterbind/cb-splice">Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="what">
+  <div class="wrap">
+    <div class="kicker">What it is for</div>
+    <h2>Sticks with no firmware of their own</h2>
+    <p class="lede">Some USB LoRa sticks have no firmware: a program on the computer drives the radio chip over USB. CB Splice carries those programs and runs one for each stick, in the role you choose for it. Counterbind then connects to that program as one of its radios.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Role</th><th>Program in CB Splice</th><th>Becomes in Counterbind</th></tr></thead>
+        <tbody>
+          <tr><td>Meshtastic</td><td>meshtasticd, a Meshtastic node</td><td>A Meshtastic radio on the network (port 14403, the next stick 14404, and so on)</td></tr>
+          <tr><td>MeshCore</td><td>openHop: a MeshCore repeater with one companion</td><td>A MeshCore radio on the network (port 15000 and up)</td></tr>
+          <tr><td>Reticulum</td><td>The LoRaHAM daemon with Reticulum's rnsd</td><td>A Reticulum radio linked to that node (port 14242 and up)</td></tr>
+          <tr><td>Off</td><td>Nothing; the stick cannot transmit</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">One protocol per stick. Sticks are told apart by their USB serial numbers, not by the port they are plugged into, and a stick keeps its network port while it keeps its role.</p>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="wrap">
+    <div class="kicker">Hardware</div>
+    <h2>Which sticks</h2>
+    <div class="plain">
+      <p>The MeshStick 1262 and other USB sticks built on the CH341 USB chip and the SX1262 radio chip (USB ID <code>1a86:5512</code>).</p>
+      <p>Two sticks with the same serial number are not driven, because a program could take the wrong one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="counterbind">
+  <div class="wrap">
+    <div class="kicker">With Counterbind</div>
+    <h2>A plugin on one side, a container on the other</h2>
+    <div class="cols">
+      <div><h3>The USB LoRa sticks plugin</h3><p>In Counterbind 0.99.3.4 or later, the USB LoRa sticks (CB Splice) plugin talks to CB Splice with a token you choose. Its pane lists the sticks: give each one a role and press Add to Counterbind, and it is on the Radios screen.</p></div>
+      <div><h3>Not privileged</h3><p>CB Splice reaches USB devices and nothing else of the machine. Its ports answer on the compose network only, or on this computer only when you publish them that way.</p></div>
+      <div><h3>Goes dark with Counterbind</h3><p>When Counterbind goes dark, CB Splice stops the program of every stick, so no stick transmits, and starts none until dark ends. This is kept across restarts.</p></div>
+      <div><h3>Looks after the programs</h3><p>A program that ends is started again, with a growing pause. A stick plugged in or pulled out is noticed within a few seconds, and two programs never hold one stick.</p></div>
+      <div><h3>Regions</h3><p>A MeshCore stick takes one of MeshCore's suggested presets, a Reticulum stick one of the RNode community settings, chosen in the plugin's pane. A Meshtastic stick takes its region in the radio's settings in Counterbind.</p></div>
+      <div><h3>Kept with the container</h3><p>Choices, ports, keys and each program's data stay in CB Splice's data folder, so they are kept across restarts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <div class="kicker">How to get it</div>
+    <h2>A container beside Counterbind</h2>
+    <div class="plain">
+      <p>CB Splice is a container image for x86-64 and 64-bit ARM. Add it to Counterbind's <code>compose.yaml</code> beside the <code>counterbind</code> service, give both the same token, and enable the plugin. The steps are on the Get started page, under <a href="install.html#splice">USB LoRa sticks with CB Splice</a>.</p>
+      <p>Set each stick's region and power for where you are and for the antenna you use. Until you choose a region, a MeshCore or Reticulum stick uses the US settings, and a new Meshtastic node does not transmit. Using the amateur bands needs a license.</p>
+    </div>
+  </div>
+</section>
+
+<section id="state">
+  <div class="wrap">
+    <div class="kicker">Where it stands</div>
+    <h2>Version 0.1</h2>
+    <div class="plain">
+      <p>CB Splice 0.1 runs as a container on the same computer as Counterbind. The source is at <a href="https://github.com/counterbind/cb-splice">github.com/counterbind/cb-splice</a>, under the GPL version 3, and the license of every program it carries is in the repository.</p>
+      <p><strong>In development, not in a release yet:</strong> turning each stick on and off from Counterbind while it keeps its role and settings; CB Splice on a machine of its own, reached over https, as the next <a href="radiohead.html">CB Radiohead</a> will run it; one plugin for several CB Splices; and holding a CB Splice dark from Counterbind or from its own machine.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Counterbind</strong> · <a href="./">Home</a> · <a href="faq.html">FAQ</a> · <a href="licenses.html">Licenses and notices</a> · <a href="https://github.com/counterbind/counterbind/issues/new?template=feature_request.yml">Suggest a feature</a></p>
+    <p>CB Splice is an independent project. It is not affiliated with Meshtastic LLC, the MeshCore or openHop projects, LoRaHAM, the Reticulum project, or the makers of the MeshStick.</p>
+    <p>This site sets no cookies of its own. The Ko-fi button is loaded from ko-fi.com.</p>
+  </div>
+</footer>
+
+<div class="kofi-foot" style="text-align:center;padding:0 0 40px">
+  <span id="kofi-image"><a href='https://ko-fi.com/X3U521F6CP' target='_blank' rel='noopener'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' border='0' alt='Support this project at ko-fi.com' /></a></span>
+  <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+  <script type='text/javascript'>
+    if (window.kofiwidget2) {
+      kofiwidget2.init('Support this project on Ko-fi', '#72a4f2', 'X3U521F6CP');
+      kofiwidget2.draw();
+      document.getElementById('kofi-image').hidden = true; // the button stands in for the picture
+    }
+  </script>
+</div>
+</body>
+</html>
