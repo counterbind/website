@@ -2,13 +2,13 @@
  "builds": {
   "x3": {
    "app": {
-    "sha256": "ad2a308d43b0159957d8e227446ce84e9a6b0f8500d67733033c1f47fdc2ee49",
-    "size": 6151312
+    "sha256": "abbcd622bca657ef278a9fe7a6847e3b8cddfc3bb4703767721dda3c387d9008",
+    "size": 6151488
    },
    "factory": {
     "file": "firmware/x3/0.9.1-642ec93/cb-pocket-x3-0.9.1-642ec93.factory.bin",
-    "sha256": "1321cfebdc9572e3774c1103a413bb04d190fd9f9c5acc1f9936b8b48487f6ef",
-    "size": 6216848
+    "sha256": "0a8ab10adabaeb4123818467d8359ebc8dbe0e9a9449a1cecdf47c0af7fef78e",
+    "size": 6217024
    },
    "partitionTable": "047979a49785c2705c45b70a37c22108bdd8b549634ecf2c9ad7e1c9e57ec54b",
    "reports": {
@@ -20,13 +20,13 @@
   },
   "x4pro": {
    "app": {
-    "sha256": "f92d392c7a6190abe223317703312d145535931f85a1df78e269e12e778c04dc",
-    "size": 5561136
+    "sha256": "968356f99b606c1ada0d71e4a9bcfee6239939dabf6bf26203b0bd9600d2c06d",
+    "size": 5561280
    },
    "factory": {
     "file": "firmware/x4pro/0.9.1-f22339d/cb-pocket-x4pro-0.9.1-f22339d.factory.bin",
-    "sha256": "b1e689bebdf3264cee7fc47ec0a1d77ad5fd9b94b64d05c4626dc519b65dc652",
-    "size": 5626672
+    "sha256": "ecafab841380fea0c41ed1148f4c46844f4629501b5bf81f8f765ab58f9ffb03",
+    "size": 5626816
    },
    "partitionTable": "047979a49785c2705c45b70a37c22108bdd8b549634ecf2c9ad7e1c9e57ec54b",
    "reports": {
