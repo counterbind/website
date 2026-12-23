@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topmast: Raspberry Pi image for LoRa radios</title>
+<meta name="description" content="A Raspberry Pi image that runs USB LoRa radios for Meshtastic, MeshCore and Reticulum where the antennas are, for Counterbind elsewhere. v0.5, experimental.">
+<link rel="canonical" href="https://counterbind.com/topmast.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1820">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Counterbind">
+<meta property="og:title" content="Topmast: Raspberry Pi image for LoRa radios">
+<meta property="og:description" content="A Raspberry Pi image that runs USB LoRa radios for Meshtastic, MeshCore and Reticulum where the antennas are, for Counterbind elsewhere. v0.5, experimental.">
+<meta property="og:url" content="https://counterbind.com/topmast.html">
+<meta property="og:image" content="https://counterbind.com/img/og-topmast.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Topmast: your LoRa radios where the antennas are.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Topmast: Raspberry Pi image for LoRa radios">
+<meta name="twitter:description" content="A Raspberry Pi image that runs USB LoRa radios for Meshtastic, MeshCore and Reticulum where the antennas are, for Counterbind elsewhere. v0.5, experimental.">
+<meta name="twitter:image" content="https://counterbind.com/img/og-topmast.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Topmast", "description": "A Raspberry Pi image that holds USB LoRa radios where the antennas are, for a Counterbind server elsewhere on the network. Experimental.", "url": "https://counterbind.com/topmast.html", "primaryImageOfPage": "https://counterbind.com/img/og-topmast.png", "isPartOf": {"@type": "WebSite", "name": "Counterbind", "url": "https://counterbind.com/"}}</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./"><img src="img/logo-small.svg" alt=""><span>Counter<b>bind</b></span></a>
+      <nav aria-label="Pages">
+        <a href="./">Counterbind</a>
+        <a href="features.html">Features</a>
+        <a href="install.html">Get started</a>
+        <a href="loom.html">Loom</a>
+        <a href="splice.html">Splice</a>
+        <a href="rfbind.html">rfbind</a>
+        <a href="topmast.html">Topmast</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="licenses.html">Licenses</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="mast hero-band">
+  <div class="wrap">
+    <div class="hero single" id="top">
+      <div>
+        <span class="status">Version 0.5 · experimental</span>
+        <h1 class="named"><img class="lt" src="img/topmast-logo.svg" alt="" width="144" height="144"><img class="dk" src="img/topmast-logo-dark.svg" alt="" width="144" height="144"><span>Counterbind <em>Topmast</em></span></h1>
+        <p>A Raspberry Pi image that holds your LoRa radios where the antennas are: up in the attic, on the mast, in the vehicle. Counterbind runs on a machine somewhere else and reaches the radios over the network.</p>
+        <p>It has no screens and no apps of its own. It keeps radios running, and that is all it does.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="what">
+  <div class="wrap">
+    <div class="kicker">What it does</div>
+    <h2>One stick, one job</h2>
+    <p class="lede">Each USB LoRa stick plugged into the Pi is given a role. The role decides which program owns the stick, and Counterbind connects to that program as one of its radios.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Role</th><th>Program on the Pi</th><th>How Counterbind reaches it</th></tr></thead>
+        <tbody>
+          <tr><td>Meshtastic</td><td>meshtasticd</td><td>Meshtastic's network interface, one port per stick</td></tr>
+          <tr><td>MeshCore</td><td>openHop, as a companion radio</td><td>MeshCore's companion interface, one port per stick</td></tr>
+          <tr><td>Reticulum</td><td>The LoRaHAM daemon and Reticulum's rnsd</td><td>A Reticulum network link</td></tr>
+          <tr><td>Aircraft (optional)</td><td>An ADS-B decoder for a receiver dongle</td><td>Counterbind's ADS-B feed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sticks are told apart by their USB serial numbers, not by the order they are plugged in, so a stick keeps its role when it is moved to another port.</p>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <div class="kicker">Built to be left alone</div>
+    <h2>Made for a box nobody looks at</h2>
+    <div class="cols">
+      <div><h3>Safe to pull the plug</h3><p>The system runs read-only, with logs in memory. What the radios need to keep, such as their keys and settings, is on its own small partition, written rarely.</p></div>
+      <div><h3>Restarts itself</h3><p>Every radio program is restarted if it stops, and a hardware watchdog restarts a Pi that hangs.</p></div>
+      <div><h3>No default passwords</h3><p>Sign-in is by SSH key only. The firewall drops everything except SSH and the radio ports, and those answer only your local network, or only your Counterbind server once its address is set.</p></div>
+      <div><h3>Set up from the card</h3><p>The first start reads your SSH key and an optional settings file from the card's boot partition: Wi-Fi, the Counterbind server's address, a time server. It needs no internet.</p></div>
+      <div><h3>Nothing phones home</h3><p>No automatic updates and no checks to outside servers. A new version is a new image.</p></div>
+      <div><h3>Can go dark</h3><p>One command stops every radio program on the Pi, and the rest of it stays up so the radios can be brought back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="state">
+  <div class="wrap">
+    <div class="kicker">Where it stands</div>
+    <h2>Version 0.5</h2>
+    <div class="plain">
+      <p>Topmast runs on the Raspberry Pi 4, with up to three USB LoRa radios. Expect to read the instructions twice.</p>
+      <p>The source and a ready-made image are at <a href="https://github.com/counterbind/cb-radiohead">github.com/counterbind/cb-radiohead</a>: the image is on the <a href="https://github.com/counterbind/cb-radiohead/releases/latest">releases page</a>, and the license of every radio program it carries is in the repository and on the <a href="licenses.html#topmast">licenses page</a>, with where the source of each is. The image also carries Reticulum, which comes with its own conditions of use.</p>
+      <p>Set each radio's region and power for where you are and for the antenna you use. Using the amateur bands needs a license.</p>
+      <p><strong>In development for the next version, not in 0.5:</strong> the sticks run by <a href="splice.html">Splice</a>, the same program that runs them in a container beside Counterbind, reached over https with a token; each stick turned on and off on its own, keeping its role; and <a href="rfbind.html">rfbind</a> on the box for other USB radios, such as RTL-SDR receivers and RockBLOCK modems.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Counterbind</strong> · <a href="./">Home</a> · <a href="about.html">About Incognati</a> · <a href="licenses.html">Licenses and notices</a> · <a href="https://github.com/counterbind/counterbind/issues/new?template=feature_request.yml">Suggest a feature</a></p>
+    <p>Topmast is an independent project. It is not affiliated with the Raspberry Pi Foundation, Meshtastic LLC, the MeshCore or openHop projects, LoRaHAM, or the Reticulum project.</p>
+    <p>This site sets no cookies of its own. The Ko-fi button is loaded from ko-fi.com.</p>
+  </div>
+</footer>
+
+<div class="kofi-foot" style="text-align:center;padding:0 0 40px">
+  <span id="kofi-image"><a href='https://ko-fi.com/X3U521F6CP' target='_blank' rel='noopener'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' border='0' alt='Support this project at ko-fi.com' /></a></span>
+  <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+  <script type='text/javascript'>
+    if (window.kofiwidget2) {
+      kofiwidget2.init('Support this project on Ko-fi', '#72a4f2', 'X3U521F6CP');
+      kofiwidget2.draw();
+      document.getElementById('kofi-image').hidden = true; // the button stands in for the picture
+    }
+  </script>
+</div>
+</body>
+</html>

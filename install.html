@@ -37,7 +37,7 @@
         <a href="loom.html">Loom</a>
         <a href="splice.html">Splice</a>
         <a href="rfbind.html">rfbind</a>
-        <a href="radiohead.html">Radiohead</a>
+        <a href="topmast.html">Topmast</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="faq.html">FAQ</a>
         <a href="licenses.html">Licenses</a>
@@ -136,7 +136,7 @@ docker compose up -d</code></pre>
       <table>
         <thead><tr><th>To use</th><th>What a container on a network of its own needs</th></tr></thead>
         <tbody>
-          <tr><td>Radios on the network: a radio with Wi-Fi or Ethernet, meshtasticd, a Radiohead, an MQTT broker</td><td>Nothing, unless a firewall on the computer limits which networks may reach the radios. Then its rule has to name Counterbind's network; pin that network's range in the compose file so it stays the same.</td></tr>
+          <tr><td>Radios on the network: a radio with Wi-Fi or Ethernet, meshtasticd, a Topmast, an MQTT broker</td><td>Nothing, unless a firewall on the computer limits which networks may reach the radios. Then its rule has to name Counterbind's network; pin that network's range in the compose file so it stays the same.</td></tr>
           <tr><td>Radios and decoders that send to Counterbind: MeshCom, and the decoders for LoRa by SDR, aircraft and ships, wireless sensors and weather radio alerts</td><td>Publish the port each one sends to, for example <code>ports: ["1799:1799/udp"]</code> for MeshCom.</td></tr>
           <tr><td>Reticulum's automatic interface (finding nodes on the local network)</td><td>Cannot be used: it needs the computer's own network. Connecting to a known node by its address and LoRa radios work on any network.</td></tr>
           <tr><td>USB radios, also ones plugged in later</td><td><code>/dev:/dev</code> and the device rules for serial adapters: <code>device_cgroup_rules: ["c 188:* rmw", "c 166:* rmw"]</code></td></tr>
@@ -176,8 +176,8 @@ docker compose up -d</code></pre>
     <h3 class="sub" id="reticulum">Reticulum</h3>
     <p>Enable the Reticulum radios plugin and accept its license conditions. Then choose where the Reticulum node runs:</p>
     <div class="cols">
-      <div><h3>On this server</h3><p>Counterbind runs its own Reticulum node, a <a href="loom.html">Loom</a>, for this radio (<code>loom:</code>). It finds other nodes on the local network. On the radio's node page you can join the public Reticulum network through community hubs, and add a Radiohead, a LoRa board (RNode) or a packet radio.</p></div>
-      <div><h3>Here, linked to one node</h3><p>A Reticulum node you already run, such as rnsd with a TCP server interface or a Radiohead: its address and port, 4242 by default (<code>rns:HOST:4242</code>). Counterbind's own node links to that one only and does not join the public network.</p></div>
+      <div><h3>On this server</h3><p>Counterbind runs its own Reticulum node, a <a href="loom.html">Loom</a>, for this radio (<code>loom:</code>). It finds other nodes on the local network. On the radio's node page you can join the public Reticulum network through community hubs, and add a Topmast, a LoRa board (RNode) or a packet radio.</p></div>
+      <div><h3>Here, linked to one node</h3><p>A Reticulum node you already run, such as rnsd with a TCP server interface or a Topmast: its address and port, 4242 by default (<code>rns:HOST:4242</code>). Counterbind's own node links to that one only and does not join the public network.</p></div>
       <div><h3>A Loom elsewhere</h3><p>A Loom running on its own on another computer: its address, port 8740 by default (<code>loom:http://HOST:8740</code>), and its token, from the file <code>api.token</code> in its data folder or <code>cb-loom token</code> there.</p></div>
     </div>
 
@@ -312,8 +312,8 @@ docker load -i counterbind-super.tar
 docker compose up -d</code></pre>
     <p style="margin-top:1rem">An offline bundle's <code>./install.sh</code> needs no internet either. Data packs (translation models and server images) install from a file in the Plugin manager, under Data packs. Download regions, contour datasets and place files while you have a connection, or add them from files. Nothing goes online unless someone turns it on.</p>
 
-    <h3 class="sub" id="radiohead">Radios far from the server</h3>
-    <p><a href="radiohead.html">Radiohead</a> runs on a Raspberry Pi up where the antennas are, each USB LoRa stick on it given a role, while Counterbind runs indoors. Add each stick as a network radio: Meshtastic and MeshCore by <code>tcp:</code> address, Reticulum as Here, linked to one node. Any radio with Wi-Fi or Ethernet, or meshtasticd on another computer, is added the same way.</p>
+    <h3 class="sub" id="topmast">Radios far from the server</h3>
+    <p><a href="topmast.html">Topmast</a> runs on a Raspberry Pi up where the antennas are, each USB LoRa stick on it given a role, while Counterbind runs indoors. Add each stick as a network radio: Meshtastic and MeshCore by <code>tcp:</code> address, Reticulum as Here, linked to one node. Any radio with Wi-Fi or Ethernet, or meshtasticd on another computer, is added the same way.</p>
 
     <h3 class="sub" id="portable">A vehicle or portable box</h3>
     <p>For a server that moves, set its position source under Settings, Location: a GPS receiver read through gpsd (at <code>127.0.0.1:2947</code> with the standard <code>compose.yaml</code>), an NMEA device, a cellular modem, a radio's GPS, or a fixed location. Bluetooth radios connect through the server's own adapter. Phones on the same network open the page, and can add it to the home screen like an app.</p>
