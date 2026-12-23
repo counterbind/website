@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installation &amp; Getting Started: Counterbind</title>
-<meta name="description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through CB Splice and more), maps and layers, and set it up for special cases.">
+<meta name="description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through Splice and more), maps and layers, and set it up for special cases.">
 <link rel="canonical" href="https://counterbind.com/install.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f1820">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Counterbind">
 <meta property="og:title" content="Installation &amp; Getting Started: Counterbind">
-<meta property="og:description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through CB Splice and more), maps and layers, and set it up for special cases.">
+<meta property="og:description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through Splice and more), maps and layers, and set it up for special cases.">
 <meta property="og:url" content="https://counterbind.com/install.html">
 <meta property="og:image" content="https://counterbind.com/img/og-counterbind.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Installation &amp; Getting Started: Counterbind">
-<meta name="twitter:description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through CB Splice and more), maps and layers, and set it up for special cases.">
+<meta name="twitter:description" content="Install Counterbind with Docker, then add radios (Meshtastic, MeshCore, Reticulum, USB LoRa sticks through Splice and more), maps and layers, and set it up for special cases.">
 <meta name="twitter:image" content="https://counterbind.com/img/og-counterbind.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -65,7 +65,7 @@
     <ol class="toc">
       <li><a href="#install">Installation</a></li>
       <li><a href="#radios">Getting started: adding radios</a></li>
-      <li><a href="#splice">USB LoRa sticks with CB Splice</a></li>
+      <li><a href="#splice">USB LoRa sticks with Splice</a></li>
       <li><a href="#maps">Getting started: maps and layers</a></li>
       <li><a href="#special">Special use cases</a></li>
     </ol>
@@ -176,9 +176,9 @@ docker compose up -d</code></pre>
     <h3 class="sub" id="reticulum">Reticulum</h3>
     <p>Enable the Reticulum radios plugin and accept its license conditions. Then choose where the Reticulum node runs:</p>
     <div class="cols">
-      <div><h3>On this server</h3><p>Counterbind runs its own Reticulum node, a <a href="loom.html">CB Loom</a>, for this radio (<code>loom:</code>). It finds other nodes on the local network. On the radio's node page you can join the public Reticulum network through community hubs, and add a Radiohead, a LoRa board (RNode) or a packet radio.</p></div>
+      <div><h3>On this server</h3><p>Counterbind runs its own Reticulum node, a <a href="loom.html">Loom</a>, for this radio (<code>loom:</code>). It finds other nodes on the local network. On the radio's node page you can join the public Reticulum network through community hubs, and add a Radiohead, a LoRa board (RNode) or a packet radio.</p></div>
       <div><h3>Here, linked to one node</h3><p>A Reticulum node you already run, such as rnsd with a TCP server interface or a Radiohead: its address and port, 4242 by default (<code>rns:HOST:4242</code>). Counterbind's own node links to that one only and does not join the public network.</p></div>
-      <div><h3>A CB Loom elsewhere</h3><p>A Loom running on its own on another computer: its address, port 8740 by default (<code>loom:http://HOST:8740</code>), and its token, from the file <code>api.token</code> in its data folder or <code>cb-loom token</code> there.</p></div>
+      <div><h3>A Loom elsewhere</h3><p>A Loom running on its own on another computer: its address, port 8740 by default (<code>loom:http://HOST:8740</code>), and its token, from the file <code>api.token</code> in its data folder or <code>cb-loom token</code> there.</p></div>
     </div>
 
     <h3 class="sub" id="region">Set the region</h3>
@@ -188,7 +188,7 @@ docker compose up -d</code></pre>
       <li>Under <strong>Region</strong>, choose where the radio is and press <strong>Load defaults</strong>. The form fills in the region's standard settings and marks what will change; nothing is sent yet.</li>
       <li>Check the changes and press <strong>Save</strong>. The radio may restart.</li>
     </ol>
-    <p>The defaults come from each project's published presets: Meshtastic's regions with its LongFast preset, MeshCore's suggested settings by region, and the RNode community settings for a Reticulum node's LoRa interfaces. Radios only hear each other on the same settings, so use the ones your local mesh uses. A USB stick run by CB Splice takes its region in the sticks pane; see <a href="#splice-steps">Setting it up</a>.</p>
+    <p>The defaults come from each project's published presets: Meshtastic's regions with its LongFast preset, MeshCore's suggested settings by region, and the RNode community settings for a Reticulum node's LoRa interfaces. Radios only hear each other on the same settings, so use the ones your local mesh uses. A USB stick run by Splice takes its region in the sticks pane; see <a href="#splice-steps">Setting it up</a>.</p>
 
     <h3 class="sub" id="other-kinds">Other kinds</h3>
     <p>Each is a plugin: enable it in the Plugin manager, or from the Add radio form, then choose it as the type.</p>
@@ -214,12 +214,12 @@ docker compose up -d</code></pre>
 <section id="splice">
   <div class="wrap">
     <div class="kicker">Several sticks at once</div>
-    <h2>USB LoRa sticks with CB Splice</h2>
-    <p class="lede">Some USB LoRa sticks, such as the MeshStick, have no firmware of their own: a program on the computer drives the radio chip over USB. CB Splice is a companion container that runs that program for each stick, one role per stick and several sticks at once, each bound to its stick by serial number.</p>
-    <p>It is named after the splice, the join that makes two ropes one: it joins USB sticks to Counterbind. More on the <a href="splice.html">CB Splice page</a>.</p>
+    <h2>USB LoRa sticks with Splice</h2>
+    <p class="lede">Some USB LoRa sticks, such as the MeshStick, have no firmware of their own: a program on the computer drives the radio chip over USB. Splice is a companion container that runs that program for each stick, one role per stick and several sticks at once, each bound to its stick by serial number.</p>
+    <p>It is named after the splice, the join that makes two ropes one: it joins USB sticks to Counterbind. More on the <a href="splice.html">Splice page</a>.</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Role</th><th>Program in CB Splice</th><th>Becomes in Counterbind</th></tr></thead>
+        <thead><tr><th>Role</th><th>Program in Splice</th><th>Becomes in Counterbind</th></tr></thead>
         <tbody>
           <tr><td>Meshtastic</td><td>meshtasticd</td><td>A Meshtastic radio on the network (port 14403, the next stick 14404, and so on)</td></tr>
           <tr><td>MeshCore</td><td>openHop: a MeshCore repeater with one companion</td><td>A MeshCore radio on the network (port 15000 and up)</td></tr>
@@ -227,7 +227,7 @@ docker compose up -d</code></pre>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:1rem">CB Splice is not privileged: it reaches USB devices and nothing else. When Counterbind goes dark, CB Splice stops every stick from transmitting. The USB LoRa sticks plugin needs Counterbind 0.99.3.4 or later. Source: <a href="https://github.com/counterbind/cb-splice">github.com/counterbind/cb-splice</a>.</p>
+    <p style="margin-top:1rem">Splice is not privileged: it reaches USB devices and nothing else. When Counterbind goes dark, Splice stops every stick from transmitting. The USB LoRa sticks plugin needs Counterbind 0.99.3.4 or later. Source: <a href="https://github.com/counterbind/cb-splice">github.com/counterbind/cb-splice</a>.</p>
 
     <h3 class="sub" id="splice-steps">Setting it up</h3>
     <ol class="steps">
@@ -254,7 +254,7 @@ docker compose up -d</code></pre>
     env_file: [splice.env]
     <span class="c"># ...the rest as before</span></code></pre></li>
       <li>Start both: <code>docker compose up -d</code></li>
-      <li>In the Plugin manager, enable <strong>USB LoRa sticks (CB Splice)</strong> (Lite downloads it). Open its Companion container box and set the address: <code>http://127.0.0.1:8790</code> with Counterbind on the host network (the standard <code>compose.yaml</code>), or keep <code>http://splice:8790</code> with Counterbind on a compose network. Press Check.</li>
+      <li>In the Plugin manager, enable <strong>USB LoRa sticks (Splice)</strong> (Lite downloads it). Open its Companion container box and set the address: <code>http://127.0.0.1:8790</code> with Counterbind on the host network (the standard <code>compose.yaml</code>), or keep <code>http://splice:8790</code> with Counterbind on a compose network. Press Check.</li>
       <li>Plug in the sticks. In the plugin's pane, USB LoRa sticks, choose a role for each stick: Off, Meshtastic, MeshCore or Reticulum. Once it has a role, the stick runs as that kind of radio.</li>
       <li>Press <strong>Add to Counterbind</strong> beside the stick. It becomes a radio on the Radios screen.</li>
       <li>Set each stick's region. A MeshCore or Reticulum stick takes it in the plugin's pane, in the Region column. A new Meshtastic node has no region and does not transmit until one is set: open the radio's settings, choose the region under Region and press <strong>Load defaults</strong>, then Save.</li>
@@ -313,7 +313,7 @@ docker compose up -d</code></pre>
     <p style="margin-top:1rem">An offline bundle's <code>./install.sh</code> needs no internet either. Data packs (translation models and server images) install from a file in the Plugin manager, under Data packs. Download regions, contour datasets and place files while you have a connection, or add them from files. Nothing goes online unless someone turns it on.</p>
 
     <h3 class="sub" id="radiohead">Radios far from the server</h3>
-    <p><a href="radiohead.html">CB Radiohead</a> runs on a Raspberry Pi up where the antennas are, each USB LoRa stick on it given a role, while Counterbind runs indoors. Add each stick as a network radio: Meshtastic and MeshCore by <code>tcp:</code> address, Reticulum as Here, linked to one node. Any radio with Wi-Fi or Ethernet, or meshtasticd on another computer, is added the same way.</p>
+    <p><a href="radiohead.html">Radiohead</a> runs on a Raspberry Pi up where the antennas are, each USB LoRa stick on it given a role, while Counterbind runs indoors. Add each stick as a network radio: Meshtastic and MeshCore by <code>tcp:</code> address, Reticulum as Here, linked to one node. Any radio with Wi-Fi or Ethernet, or meshtasticd on another computer, is added the same way.</p>
 
     <h3 class="sub" id="portable">A vehicle or portable box</h3>
     <p>For a server that moves, set its position source under Settings, Location: a GPS receiver read through gpsd (at <code>127.0.0.1:2947</code> with the standard <code>compose.yaml</code>), an NMEA device, a cellular modem, a radio's GPS, or a fixed location. Bluetooth radios connect through the server's own adapter. Phones on the same network open the page, and can add it to the home screen like an app.</p>
@@ -334,7 +334,7 @@ docker compose up -d</code></pre>
     <p>The Analog radio plugin uses a voice radio on the server's sound card, keyed by a USB radio interface (CM108), a serial port's RTS or DTR line, or VOX. It speaks text messages and carries voice bridges. It transmits only after you state you are licensed, with station identification on. It needs <code>aplay</code> and <code>arecord</code>, which the container image does not include yet, so for now it runs where Counterbind runs without a container.</p>
 
     <h3 class="sub" id="tak">TAK teams</h3>
-    <p>CB TAK lets ATAK, iTAK and WinTAK connect to Counterbind, enrolled by QR code or one-time password. Install it from the Plugin manager with Install CB TAK, which has a guided setup. Counterbind can also join a TAK server you have as one of its users; it installs no TAK server. Managing a TAK server in containers on the same computer needs the Full setup.</p>
+    <p>Counterbind TAK lets ATAK, iTAK and WinTAK connect to Counterbind, enrolled by QR code or one-time password. Install it from the Plugin manager with Install Counterbind TAK, which has a guided setup. Counterbind can also join a TAK server you have as one of its users; it installs no TAK server. Managing a TAK server in containers on the same computer needs the Full setup.</p>
 
     <h3 class="sub" id="homeassistant">Home Assistant</h3>
     <p>The <a href="https://github.com/counterbind/counterbind-homeassistant#install">Counterbind integration for Home Assistant</a> makes your radios and nodes Home Assistant devices; mesh messages and Counterbind alerts start automations, and automations can send to the mesh. Install it with HACS (as a custom repository) or by hand.</p>
